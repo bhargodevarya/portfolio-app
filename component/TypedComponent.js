@@ -1,29 +1,26 @@
-import React, { Component } from "react";
-import Typed from "typed.js/lib/typed.min.js";
+import React, { useEffect, useRef } from "react";
+import Typed from "typed.js";
 
-export default class TypedComponent extends Component {
-  constructor(props) {
-    super(props);
-  }
+const TypedComponent = ({ strings }) => {
+  const el = useRef(null);
+  const typed = useRef(null);
 
-  componentDidMount() {
-    console.log("ComponentDidMount");
-
-    const options = {
-      strings: this.props.strings.split(","),
+  useEffect(() => {
+    typed.current = new Typed(el.current, {
+      strings: strings.split(","),
       typeSpeed: 30,
       backSpeed: 50,
-      loop: true
-    };
+      loop: true,
+    });
 
-    this.typed = new Typed("#typedDiv", options);
-  }
+    return () => typed.current.destroy();
+  }, [strings]);
 
-  render() {
-    return (
-      <div className='typedIntro'>
-        <div id="typedDiv"></div>
-      </div>
-    );
-  }
-}
+  return (
+    <div className="typedIntro">
+      <span ref={el} id="typedDiv"></span>
+    </div>
+  );
+};
+
+export default TypedComponent;

@@ -1,6 +1,6 @@
 {
   "name": "portfolio-app",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -8,14 +8,18 @@
     "start": "next start"
   },
   "dependencies": {
-    "axios": "^0.19.2",
-    "bootstrap": "^4.5.0",
-    "next": "9.4.4",
-    "particle.js": "^1.0.7",
-    "react": "16.13.1",
-    "react-bootstrap": "^1.0.1",
-    "react-dom": "16.13.1",
-    "react-particles-js": "^3.2.1",
-    "typed.js": "^2.0.11"
+    "axios": "^1.7.9",
+    "bootstrap": "^5.3.3",
+    "next": "^15.3.3",
+    "react": "^18.3.1",
+    "react-bootstrap": "^2.10.7",
+    "react-dom": "^18.3.1",
+    "tsparticles": "^3.7.1",
+    "@tsparticles/react": "^3.0.0",
+    "@tsparticles/slim": "^3.7.1",
+    "typed.js": "^2.1.0"
+  },
+  "overrides": {
+    "postcss": "^8.5.10"
   }
 }

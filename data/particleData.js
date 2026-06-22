@@ -6,10 +6,16 @@ const PARTICLE_CONFIG = {
     size: {
       value: 3,
     },
+    move: {
+      enable: true,
+    },
+    links: {
+      enable: true,
+    },
   },
   interactivity: {
     events: {
-      onhover: {
+      onHover: {
         enable: true,
         mode: "repulse",
       },
