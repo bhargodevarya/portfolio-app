@@ -1,37 +1,37 @@
+import Head from "next/head";
 import axios from "axios";
-import Container from "react-bootstrap/Container";
-import Row from "react-bootstrap/Row";
-import Col from "react-bootstrap/Col";
+import TechStack from "../component/TechStack";
 
-const ThisComp = ({ technologies }) => {
+const ThisPage = ({ techData }) => {
   return (
-    <div className="thisText">
-      Built with loads of love and the following
-      <Container fluid="sm">
-        <Row xs={2} md={3}>
-          {technologies.map((tech, index) => (
-            <Col key={index} style={{ paddingTop: "2rem" }}>
-              <a href={tech.url}>
-                <img style={tech.style} src={tech.image} alt={tech.url} />
-              </a>
-            </Col>
-          ))}
-        </Row>
-      </Container>
-    </div>
+    <>
+      <Head>
+        <title>Tech Stack | Bhargodev Arya</title>
+      </Head>
+      <TechStack techData={techData} />
+    </>
   );
 };
 
 export async function getStaticProps() {
+  let techData = [];
+
   try {
     const response = await axios.get(
       "https://n4rd4luy03.execute-api.us-east-1.amazonaws.com/Dev/buildstack"
     );
-    var parsedRes = JSON.parse(response.data.body);
-    return { props: parsedRes };
+    const parsedRes = JSON.parse(response.data.body);
+    techData = parsedRes.technologies || [];
   } catch {
-    return { props: { technologies: [] } };
+    // fall back to empty array
   }
+
+  return {
+    props: {
+      techData,
+    },
+    revalidate: 3600,
+  };
 }
 
-export default ThisComp;
+export default ThisPage;

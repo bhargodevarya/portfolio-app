@@ -1,14 +1,12 @@
-import Card from "react-bootstrap/Card";
+import React from "react";
 
-const Techcard = ({ title, shortDesc, image }) => {
+const Techcard = ({ title, shortDesc, icon }) => {
   return (
-    <Card id="cardId">
-      <Card.Img id="beImg" variant="top" src={image} alt={title} />
-      <Card.Body>
-        <Card.Title>{title}</Card.Title>
-        <Card.Text>{shortDesc}</Card.Text>
-      </Card.Body>
-    </Card>
+    <div className="glass-card">
+      {icon && <div className="skill-icon">{icon}</div>}
+      <h3>{title}</h3>
+      <p>{shortDesc}</p>
+    </div>
   );
 };
 

@@ -1,36 +1,62 @@
-import Container from "react-bootstrap/Container";
-import Row from "react-bootstrap/Row";
+import Head from "next/head";
+import axios from "axios";
+import Hero from "../component/Hero";
+import About from "../component/About";
+import Experience from "../component/Experience";
+import TechStack from "../component/TechStack";
+import Contact from "../component/Contact";
+import { portfolios } from "../data/portfolioData";
 
-import TypedComponent from "../component/TypedComponent";
-
-const Home = (props) => {
+const Home = ({ portfolioData, techData }) => {
   return (
-    <div className='homeIntroText'>
-      <TypedComponent strings={props.typedText} />
-      <Container>
-        <Row>
-          <p className="typedIntro">{props.introText}</p>
-        </Row>
-      </Container>
-    </div>
+    <>
+      <Head>
+        <title>Bhargodev Arya | Portfolio</title>
+        <meta
+          name="description"
+          content="Portfolio of Bhargodev Arya - Full Stack Developer specializing in backend, frontend, cloud, and DevOps solutions."
+        />
+      </Head>
+      <Hero />
+      <About />
+      <Experience portfolioData={portfolioData} />
+      <TechStack techData={techData} />
+      <Contact />
+    </>
   );
 };
 
-/**
- * Nextjs specific function that is used to populate the initial props
- * for this component. The is called from the nextjs App component
- */
-Home.getInitialProps = async () => {
-  console.log("hello from home");
-  //This is normally a newtork call or something similar that usually returns a Promise.
-  //const movies = await getMovies();
-  //movies.map((m) => console.log("From home ", m.name));
-  //return the props directly, what ever is returned is available on props variable in the component
+export async function getStaticProps() {
+  let portfolioData = portfolios.portfolio;
+  let techData = [];
+
+  try {
+    const portfolioRes = await axios.get(
+      "https://n4rd4luy03.execute-api.us-east-1.amazonaws.com/Dev/portfolio"
+    );
+    const parsedPortfolio = JSON.parse(portfolioRes.data.body);
+    portfolioData = parsedPortfolio.portfolio;
+  } catch {
+    // fall back to local portfolioData
+  }
+
+  try {
+    const techRes = await axios.get(
+      "https://n4rd4luy03.execute-api.us-east-1.amazonaws.com/Dev/buildstack"
+    );
+    const parsedTech = JSON.parse(techRes.data.body);
+    techData = parsedTech.technologies || [];
+  } catch {
+    // fall back to empty array
+  }
+
   return {
-    //movies,
-    introText: "Welcome to my site. I hope this makes you curious. Feel free to explore and you can contact me here",
-    typedText: "Backend, Frontend, And everything in between"
+    props: {
+      portfolioData,
+      techData,
+    },
+    revalidate: 3600,
   };
-};
+}
 
 export default Home;

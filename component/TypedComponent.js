@@ -16,11 +16,7 @@ const TypedComponent = ({ strings }) => {
     return () => typed.current.destroy();
   }, [strings]);
 
-  return (
-    <div className="typedIntro">
-      <span ref={el} id="typedDiv"></span>
-    </div>
-  );
+  return <span ref={el}></span>;
 };
 
 export default TypedComponent;
