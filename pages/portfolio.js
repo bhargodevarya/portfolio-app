@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import axios from "axios";
-import Card from "react-bootstrap/Card";
 import Container from "react-bootstrap/Container";
 import Row from "react-bootstrap/Row";
 import Col from "react-bootstrap/Col";
@@ -22,35 +21,34 @@ const Portfolio = ({ portfolio }) => {
   };
 
   return (
-    <div>
-      <Container fluid="md">
-        <Row xs={1} md={3}>
+    <section className="section-dark" style={{ paddingTop: "7rem" }} id="portfolio">
+      <Container>
+        <p className="section-label">Impact</p>
+        <h2 className="section-title">Work Experience</h2>
+        <Row xs={1} md={2} lg={3} className="g-4">
           {portfolio.map((p, index) => (
-            <Col key={index} style={{ paddingTop: "2rem" }}>
-              <Card style={{ width: "18rem" }}>
-                <Card.Body>
-                  <Card.Title>
-                    {p.designation} at {p.organization}
-                  </Card.Title>
-                  <Card.Subtitle className="mb-2 text-muted">
-                    {p.location}
-                  </Card.Subtitle>
-                  <Card.Text>{p.shortDesc}</Card.Text>
-                  <Card.Link
-                    href="#"
-                    onClick={() =>
-                      handleDetailsClick(
-                        p.designation,
-                        p.longDesc,
-                        p.shortDesc,
-                        p.organization
-                      )
-                    }
-                  >
-                    Details
-                  </Card.Link>
-                </Card.Body>
-              </Card>
+            <Col key={index}>
+              <div className="portfolio-card">
+                <div className="portfolio-card-title">{p.designation}</div>
+                <div className="portfolio-card-org">{p.organization}</div>
+                <div className="portfolio-card-meta">
+                  {p.location} &middot; {p.from} &ndash; {p.to}
+                </div>
+                <div className="portfolio-card-desc">{p.shortDesc}</div>
+                <button
+                  className="portfolio-card-link"
+                  onClick={() =>
+                    handleDetailsClick(
+                      p.designation,
+                      p.longDesc,
+                      p.shortDesc,
+                      p.organization
+                    )
+                  }
+                >
+                  Read more &rarr;
+                </button>
+              </div>
             </Col>
           ))}
         </Row>
@@ -63,7 +61,7 @@ const Portfolio = ({ portfolio }) => {
         org={selected.org}
         designation={selected.designation}
       />
-    </div>
+    </section>
   );
 };
 
@@ -72,10 +70,10 @@ export async function getStaticProps() {
     const response = await axios.get(
       "https://n4rd4luy03.execute-api.us-east-1.amazonaws.com/Dev/portfolio"
     );
-    var parsedRes = JSON.parse(response.data.body);
-    return { props: parsedRes };
+    const parsedRes = JSON.parse(response.data.body);
+    return { props: parsedRes, revalidate: 3600 };
   } catch {
-    return { props: portfolios };
+    return { props: portfolios, revalidate: 3600 };
   }
 }
 

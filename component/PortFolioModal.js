@@ -7,12 +7,19 @@ const PortFolioModal = (props) => {
     <Modal show={props.show} onHide={props.handleClick}>
       <Modal.Header closeButton>
         <Modal.Title>
-          {props.designation} At {props.org}
+          {props.designation} at {props.org}
         </Modal.Title>
       </Modal.Header>
       <Modal.Body>{props.longDesc}</Modal.Body>
       <Modal.Footer>
-        <Button variant="secondary" onClick={props.handleClick}>
+        <Button
+          variant="secondary"
+          onClick={props.handleClick}
+          style={{
+            backgroundColor: "var(--accent)",
+            borderColor: "var(--accent)",
+          }}
+        >
           Close
         </Button>
       </Modal.Footer>

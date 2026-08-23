@@ -1,16 +1,16 @@
 import "bootstrap/dist/css/bootstrap.min.css";
 import "../styles/styles.css";
 import RBNavBar from "../component/RBNavBar";
-import ParticlesBackground from "../component/ParticlesBackground";
+import Footer from "../component/Footer";
 
-function MovieApp({ Component, pageProps }) {
+function PortfolioApp({ Component, pageProps }) {
   return (
-    <div>
-      <ParticlesBackground />
+    <>
       <RBNavBar />
       <Component {...pageProps} />
-    </div>
+      <Footer />
+    </>
   );
 }
 
-export default MovieApp;
+export default PortfolioApp;
