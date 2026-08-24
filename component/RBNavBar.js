@@ -1,37 +1,40 @@
-import { useState, useEffect } from "react";
-import Navbar from "react-bootstrap/Navbar";
-import Nav from "react-bootstrap/Nav";
-import Container from "react-bootstrap/Container";
+import { useState } from "react";
+
+const links = [
+  { label: "About", href: "#about" },
+  { label: "Expertise", href: "#expertise" },
+  { label: "Impact", href: "#impact" },
+  { label: "Work", href: "#work" },
+  { label: "Philosophy", href: "#philosophy" },
+];
 
 const RBNavBar = () => {
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  const [open, setOpen] = useState(false);
 
   return (
-    <Navbar
-      expand="lg"
-      className={`navbar-dark-custom${scrolled ? " scrolled" : ""}`}
-    >
-      <Container>
-        <Navbar.Brand href="/" className="navbar-brand-name">
-          Bhargodev
-        </Navbar.Brand>
-        <Navbar.Toggle aria-controls="main-nav" />
-        <Navbar.Collapse id="main-nav">
-          <Nav className="ms-auto">
-            <Nav.Link href="/#hero" className="nav-link-custom">Home</Nav.Link>
-            <Nav.Link href="/#portfolio" className="nav-link-custom">Portfolio</Nav.Link>
-            <Nav.Link href="/#about" className="nav-link-custom">About</Nav.Link>
-            <Nav.Link href="/#contact" className="nav-link-custom">Contact</Nav.Link>
-          </Nav>
-        </Navbar.Collapse>
-      </Container>
-    </Navbar>
+    <nav className="nav-fixed">
+      <div className="nav-inner">
+        <a href="/" className="nav-logo">
+          Bhargo<span className="nav-logo-sep">.</span>dev
+        </a>
+        <button
+          className="nav-mobile-toggle"
+          onClick={() => setOpen(!open)}
+          aria-label="Toggle navigation"
+        >
+          {open ? "\u2715" : "\u2630"}
+        </button>
+        <ul className={`nav-links${open ? " open" : ""}`}>
+          {links.map((l) => (
+            <li key={l.href}>
+              <a href={l.href} onClick={() => setOpen(false)}>
+                {l.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </nav>
   );
 };
 
