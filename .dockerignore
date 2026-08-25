@@ -1,0 +1,8 @@
+node_modules
+.next
+.git
+.gitignore
+.vercel
+.env*
+*.md
+npm-debug.log*
