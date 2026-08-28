@@ -14,9 +14,9 @@
     "react": "^19.2.8",
     "react-bootstrap": "^2.10.7",
     "react-dom": "^19.2.8",
-    "tsparticles": "^3.7.1",
-    "@tsparticles/react": "^3.0.0",
-    "@tsparticles/slim": "^3.7.1",
+    "tsparticles": "^4.3.2",
+    "@tsparticles/react": "^4.3.2",
+    "@tsparticles/slim": "^4.3.2",
     "typed.js": "^2.1.0"
   },
   "overrides": {

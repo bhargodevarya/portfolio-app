@@ -1,22 +1,21 @@
-import { useCallback, useEffect, useState } from "react";
-import Particles, { initParticlesEngine } from "@tsparticles/react";
+import Particles, { ParticlesProvider, useParticlesProvider } from "@tsparticles/react";
 import { loadSlim } from "@tsparticles/slim";
 import { getParticleConfig } from "../data/particleData";
 
-const ParticlesBackground = () => {
-  const [init, setInit] = useState(false);
+const ParticlesCanvas = () => {
+  const { loaded } = useParticlesProvider();
 
-  useEffect(() => {
-    initParticlesEngine(async (engine) => {
-      await loadSlim(engine);
-    }).then(() => setInit(true));
-  }, []);
-
-  if (!init) return null;
+  if (!loaded) return null;
 
   return (
     <Particles id="particle-canvas" options={getParticleConfig()} />
   );
 };
+
+const ParticlesBackground = () => (
+  <ParticlesProvider init={loadSlim}>
+    <ParticlesCanvas />
+  </ParticlesProvider>
+);
 
 export default ParticlesBackground;
